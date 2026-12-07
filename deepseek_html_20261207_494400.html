@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Никита Радивоник — Программист</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg: #0a0a0f;
+            --bg-card: #12121a;
+            --accent: #6c5ce7;
+            --accent-2: #00d2ff;
+            --text: #e8e8f0;
+            --text-muted: #8888a0;
+            --gradient: linear-gradient(135deg, #6c5ce7 0%, #00d2ff 100%);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Фоновые свечения */
+        .bg-glow {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(120px);
+            opacity: 0.35;
+            z-index: 0;
+            pointer-events: none;
+        }
+        .glow-1 {
+            width: 500px;
+            height: 500px;
+            background: #6c5ce7;
+            top: -150px;
+            left: -150px;
+        }
+        .glow-2 {
+            width: 400px;
+            height: 400px;
+            background: #00d2ff;
+            bottom: -100px;
+            right: -100px;
+        }
+        .glow-3 {
+            width: 300px;
+            height: 300px;
+            background: #a855f7;
+            top: 50%;
+            left: 60%;
+            opacity: 0.2;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 24px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Навигация */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            padding: 20px 0;
+            transition: all 0.3s ease;
+        }
+        nav.scrolled {
+            background: rgba(10, 10, 15, 0.85);
+            backdrop-filter: blur(20px);
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(108, 92, 231, 0.2);
+        }
+        .nav-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            font-size: 1.3rem;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+        }
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+        }
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gradient);
+            transition: width 0.3s;
+        }
+        .nav-links a:hover {
+            color: var(--text);
+        }
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 120px 0 80px;
+        }
+        .hero-inner {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 60px;
+            align-items: center;
+        }
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            border-radius: 100px;
+            background: rgba(108, 92, 231, 0.12);
+            border: 1px solid rgba(108, 92, 231, 0.3);
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 24px;
+        }
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #00e676;
+            box-shadow: 0 0 10px #00e676;
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(0.85); }
+        }
+        h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(2.5rem, 6vw, 4.2rem);
+            font-weight: 700;
+            line-height: 1.1;
+            letter-spacing: -0.02em;
+            margin-bottom: 24px;
+        }
+        .gradient-text {
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .hero-desc {
+            font-size: 1.15rem;
+            color: var(--text-muted);
+            max-width: 540px;
+            margin-bottom: 36px;
+        }
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 28px;
+            border-radius: 12px;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            border: none;
+            transition: all 0.3s ease;
+        }
+        .btn-primary {
+            background: var(--gradient);
+            color: #fff;
+            box-shadow: 0 8px 24px rgba(108, 92, 231, 0.35);
+        }
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 32px rgba(108, 92, 231, 0.5);
+        }
+        .btn-outline {
+            background: transparent;
+            color: var(--text);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+        }
+        .btn-outline:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: rgba(255, 255, 255, 0.3);
+            transform: translateY(-3px);
+        }
+
+        /* Аватар */
+        .avatar-wrap {
+            position: relative;
+            width: 280px;
+            height: 280px;
+        }
+        .avatar-ring {
+            position: absolute;
+            inset: -12px;
+            border-radius: 50%;
+            background: conic-gradient(from 0deg, #6c5ce7, #00d2ff, #a855f7, #6c5ce7);
+            animation: spin 8s linear infinite;
+            opacity: 0.6;
+        }
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        .avatar {
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            background: var(--bg-card);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 5rem;
+            font-weight: 700;
+            background-image: linear-gradient(145deg, #1a1a2e, #0f0f18);
+            border: 2px solid rgba(255,255,255,0.05);
+            overflow: hidden;
+        }
+        .avatar span {
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Секции */
+        section {
+            padding: 100px 0;
+        }
+        .section-tag {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: var(--accent-2);
+            margin-bottom: 12px;
+        }
+        h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(1.8rem, 4vw, 2.6rem);
+            font-weight: 700;
+            margin-bottom: 20px;
+            letter-spacing: -0.01em;
+        }
+        .section-desc {
+            color: var(--text-muted);
+            max-width: 600px;
+            margin-bottom: 48px;
+            font-size: 1.05rem;
+        }
+
+        /* Обо мне */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 48px;
+            align-items: start;
+        }
+        .about-text p {
+            color: var(--text-muted);
+            margin-bottom: 18px;
+            font-size: 1.02rem;
+        }
+        .about-text strong {
+            color: var(--text);
+            font-weight: 600;
+        }
+        .info-cards {
+            display: grid;
+            gap: 16px;
+        }
+        .info-card {
+            background: var(--bg-card);
+            border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 16px;
+            padding: 20px 24px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            transition: all 0.3s ease;
+        }
+        .info-card:hover {
+            border-color: rgba(108, 92, 231, 0.4);
+            transform: translateX(6px);
+        }
+        .info-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: rgba(108, 92, 231, 0.15);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            flex-shrink: 0;
+        }
+        .info-card h4 {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            font-weight: 500;
+            margin-bottom: 2px;
+        }
+        .info-card p {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        /* Навыки */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+        .skill-card {
+            background: var(--bg-card);
+            border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 20px;
+            padding: 28px;
+            transition: all 0.35s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .skill-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--gradient);
+            opacity: 0;
+            transition: opacity 0.35s;
+        }
+        .skill-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(108, 92, 231, 0.35);
+            box-shadow: 0 16px 40px rgba(0,0,0,0.4);
+        }
+        .skill-card:hover::before {
+            opacity: 1;
+        }
+        .skill-icon {
+            font-size: 1.8rem;
+            margin-bottom: 16px;
+        }
+        .skill-card h3 {
+            font-size: 1.05rem;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+        .skill-card p {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+        }
+
+        /* Обучение */
+        .edu-card {
+            background: linear-gradient(145deg, var(--bg-card), #0e0e16);
+            border: 1px solid rgba(255,255,255,0.07);
+            border-radius: 24px;
+            padding: 48px;
+            display: grid;
+            grid-template-columns: auto 1fr;
+            gap: 40px;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .edu-card::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(108,92,231,0.15), transparent 70%);
+            pointer-events: none;
+        }
+        .edu-badge {
+            width: 100px;
+            height: 100px;
+            border-radius: 24px;
+            background: rgba(108, 92, 231, 0.12);
+            border: 1px solid rgba(108, 92, 231, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.8rem;
+            flex-shrink: 0;
+        }
+        .edu-content h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.5rem;
+            margin-bottom: 8px;
+        }
+        .edu-content .edu-sub {
+            color: var(--accent-2);
+            font-weight: 600;
+            font-size: 0.95rem;
+            margin-bottom: 16px;
+        }
+        .edu-content p {
+            color: var(--text-muted);
+            font-size: 1rem;
+        }
+        .progress-bar {
+            margin-top: 24px;
+            height: 8px;
+            background: rgba(255,255,255,0.08);
+            border-radius: 100px;
+            overflow: hidden;
+        }
+        .progress-fill {
+            height: 100%;
+            width: 0;
+            background: var(--gradient);
+            border-radius: 100px;
+            transition: width 1.5s ease;
+        }
+        .progress-label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            margin-top: 10px;
+        }
+
+        /* Контакты */
+        .contact-wrap {
+            text-align: center;
+        }
+        .contact-wrap .section-desc {
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .contact-links {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 8px;
+        }
+        .contact-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 16px 28px;
+            background: var(--bg-card);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 14px;
+            color: var(--text);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        .contact-link:hover {
+            border-color: rgba(108, 92, 231, 0.5);
+            transform: translateY(-4px);
+            box-shadow: 0 12px 32px rgba(108, 92, 231, 0.2);
+        }
+
+        /* Футер */
+        footer {
+            padding: 40px 0;
+            border-top: 1px solid rgba(255,255,255,0.06);
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        /* Анимации появления */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Адаптив */
+        @media (max-width: 900px) {
+            .hero-inner {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            .hero-desc {
+                margin-left: auto;
+                margin-right: auto;
+            }
+            .hero-buttons {
+                justify-content: center;
+            }
+            .avatar-wrap {
+                margin: 0 auto;
+                width: 220px;
+                height: 220px;
+            }
+            .avatar {
+                font-size: 4rem;
+            }
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+            .nav-links {
+                display: none;
+            }
+            .edu-card {
+                grid-template-columns: 1fr;
+                text-align: center;
+                padding: 36px 24px;
+                gap: 24px;
+            }
+            .edu-badge {
+                margin: 0 auto;
+            }
+        }
+        @media (max-width: 480px) {
+            .hero {
+                padding-top: 100px;
+            }
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+            section {
+                padding: 70px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-glow glow-1"></div>
+    <div class="bg-glow glow-2"></div>
+    <div class="bg-glow glow-3"></div>
+
+    <nav id="navbar">
+        <div class="container nav-inner">
+            <div class="logo">NR.</div>
+            <ul class="nav-links">
+                <li><a href="#about">Обо мне</a></li>
+                <li><a href="#skills">Навыки</a></li>
+                <li><a href="#education">Обучение</a></li>
+                <li><a href="#contact">Контакты</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <header class="hero">
+        <div class="container hero-inner">
+            <div>
+                <div class="hero-badge">
+                    <span class="status-dot"></span>
+                    Открыт к предложениям
+                </div>
+                <h1>
+                    Привет, я <span class="gradient-text">Никита</span><br>
+                    Радивоник
+                </h1>
+                <p class="hero-desc">
+                    Начинающий программист, студент 4 курса. Учусь создавать
+                    удобные и современные digital-продукты — от идеи до готового кода.
+                    Скоро выпуск, и я готов к первым серьёзным проектам.
+                </p>
+                <div class="hero-buttons">
+                    <a href="#contact" class="btn btn-primary">
+                        Связаться со мной
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    </a>
+                    <a href="#skills" class="btn btn-outline">Мои навыки</a>
+                </div>
+            </div>
+            <div class="avatar-wrap">
+                <div class="avatar-ring"></div>
+                <div class="avatar"><span>НР</span></div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Обо мне -->
+    <section id="about">
+        <div class="container">
+            <div class="reveal">
+                <div class="section-tag">Обо мне</div>
+                <h2>Немного о личности</h2>
+            </div>
+            <div class="about-grid">
+                <div class="about-text reveal">
+                    <p>
+                        Меня зовут <strong>Никита Радивоник</strong>, и я увлечён программированием
+                        с момента, как впервые написал свою первую строку кода. Сейчас я
+                        заканчиваю <strong>4 курс колледжа</strong> по специальности «Программист»
+                        и готовлюсь к выпуску.
+                    </p>
+                    <p>
+                        За время учёбы я освоил полный цикл разработки: от проектирования
+                        баз данных и написания серверной логики до создания адаптивных
+                        пользовательских интерфейсов. Мне нравится решать сложные задачи
+                        и видеть, как код превращается в работающий продукт.
+                    </p>
+                    <p>
+                        Помимо учёбы, я постоянно учусь новому — изучаю современные
+                        фреймворки, читаю техническую литературу и работаю над
+                        собственными pet-проектами. Ищу команду, где смогу расти
+                        профессионально и приносить реальную пользу.
+                    </p>
+                </div>
+                <div class="info-cards reveal">
+                    <div class="info-card">
+                        <div class="info-icon">🎓</div>
+                        <div>
+                            <h4>Образование</h4>
+                            <p>4 курс, специальность «Программист»</p>
+                        </div>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-icon">💻</div>
+                        <div>
+                            <h4>Специализация</h4>
+                            <p>Веб-разработка, программирование</p>
+                        </div>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-icon">🚀</div>
+                        <div>
+                            <h4>Статус</h4>
+                            <p>Скоро выпуск — открыт к работе</p>
+                        </div>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-icon">📍</div>
+                        <div>
+                            <h4>Формат работы</h4>
+                            <p>Офис / удалёнка / гибрид</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Навыки -->
+    <section id="skills">
+        <div class="container">
+            <div class="reveal">
+                <div class="section-tag">Навыки</div>
+                <h2>Что я умею</h2>
+                <p class="section-desc">
+                    Технологии и инструменты, которые я освоил за время учёбы и работы
+                    над собственными проектами.
+                </p>
+            </div>
+            <div class="skills-grid">
+                <div class="skill-card reveal">
+                    <div class="skill-icon">🌐</div>
+                    <h3>HTML & CSS</h3>
+                    <p>Семантичная вёрстка, адаптивный дизайн, Flexbox и Grid, анимации.</p>
+                </div>
+                <div class="skill-card reveal">
+                    <div class="skill-icon">⚡</div>
+                    <h3>JavaScript</h3>
+                    <p>ES6+, работа с DOM, асинхронность, взаимодействие с API.</p>
+                </div>
+                <div class="skill-card reveal">
+                    <div class="skill-icon">⚛️</div>
+                    <h3>React</h3>
+                    <p>Компонентный подход, хуки, state management, SPA-приложения.</p>
+                </div>
+                <div class="skill-card reveal">
+                    <div class="skill-icon">🐍</div>
+                    <h3>Python</h3>
+                    <p>Скрипты, автоматизация, основы работы с базами данных и API.</p>
+                </div>
+                <div class="skill-card reveal">
+                    <div class="skill-icon">🗄️</div>
+                    <h3>SQL / БД</h3>
+                    <p>Проектирование схем, написание запросов, работа с MySQL/PostgreSQL.</p>
+                </div>
+                <div class="skill-card reveal">
+                    <div class="skill-icon">🔧</div>
+                    <h3>Git & инструменты</h3>
+                    <p>Контроль версий, GitHub, работа в команде, базовый CI/CD.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Обучение -->
+    <section id="education">
+        <div class="container">
+            <div class="reveal">
+                <div class="section-tag">Обучение</div>
+                <h2>Мой образовательный путь</h2>
+            </div>
+            <div class="edu-card reveal">
+                <div class="edu-badge">🎓</div>
+                <div class="edu-content">
+                    <h3>Колледж — специальность «Программист»</h3>
+                    <div class="edu-sub">4 курс · выпуск в этом году</div>
+                    <p>
+                        За время обучения я получил прочную базу в алгоритмах, структурах данных,
+                        объектно-ориентированном программировании и веб-разработке. Выполнял
+                        курсовые проекты, участвовал в командных разработках и готовлю
+                        дипломную работу.
+                    </p>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                    <div class="progress-label">
+                        <span>Прогресс обучения</span>
+                        <span>4 из 4 курсов</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Контакты -->
+    <section id="contact">
+        <div class="container contact-wrap">
+            <div class="reveal">
+                <div class="section-tag">Контакты</div>
+                <h2>Давайте познакомимся</h2>
+                <p class="section-desc">
+                    Ищу возможности для старта карьеры, стажировки или интересные проекты.
+                    Буду рад общению и сотрудничеству!
+                </p>
+            </div>
+            <div class="contact-links reveal">
+                <a href="mailto:nikita@example.com" class="contact-link">
+                    ✉️ Email
+                </a>
+                <a href="https://t.me/" target="_blank" rel="noopener" class="contact-link">
+                    ✈️ Telegram
+                </a>
+                <a href="https://github.com/" target="_blank" rel="noopener" class="contact-link">
+                    🐙 GitHub
+                </a>
+                <a href="https://linkedin.com/" target="_blank" rel="noopener" class="contact-link">
+                    💼 LinkedIn
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            © 2026 Никита Радивоник · Сделано с ❤️ и кодом
+        </div>
+    </footer>
+
+    <script>
+        // Навигация при скролле
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            navbar.classList.toggle('scrolled', window.scrollY > 50);
+        });
+
+        // Появление элементов
+        const revealElements = document.querySelectorAll('.reveal');
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach((entry, i) => {
+                if (entry.isIntersecting) {
+                    setTimeout(() => {
+                        entry.target.classList.add('active');
+                    }, i * 100);
+                    revealObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.12 });
+        revealElements.forEach(el => revealObserver.observe(el));
+
+        // Прогресс-бар обучения
+        const progressFill = document.getElementById('progressFill');
+        const eduObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    setTimeout(() => {
+                        progressFill.style.width = '95%';
+                    }, 300);
+                    eduObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.3 });
+        eduObserver.observe(document.querySelector('.edu-card'));
+
+        // Плавный скролл для якорей
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
